@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title">
+  <title id="title">OWlLin wordmark</title>
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="18%" r="92%">
+      <stop offset="0" stop-color="#292a31"/>
+      <stop offset=".56" stop-color="#18191f"/>
+      <stop offset="1" stop-color="#0e0f13"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="27" y1="24" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#d9d6cd"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="21" y1="91" x2="107" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b99047"/>
+      <stop offset=".5" stop-color="#f0d690"/>
+      <stop offset="1" stop-color="#fff2c7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(12 16)">
+    <rect x="1" y="1" width="126" height="126" rx="34" fill="url(#bg)"/>
+    <path d="M25 66c0-22 17-40 39-40 13 0 24 6 31 15" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M103 69c0 20-17 36-39 36-13 0-25-6-32-16" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M39 53 51 82 64 61 77 82 90 53" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="64" cy="66" rx="54" ry="23" transform="rotate(-24 64 66)" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+    <circle cx="106" cy="49" r="3.2" fill="#f8e7b6"/>
+    <path d="M100 22v12M94 28h12" stroke="#f2d98d" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="180" y="101" fill="#f8f7f3" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="66" font-weight="700" letter-spacing="1.5">OWlLin</text>
+  <text x="183" y="129" fill="#8d8d97" font-family="Segoe UI, sans-serif" font-size="13" font-weight="500" letter-spacing="5.2">ILLUSTRATION / VISUAL NARRATIVE</text>
+</svg>

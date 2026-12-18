@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-author="false" data-author-build="public">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f8f7f3" />
+<title>OWlLin — Illustration Portfolio</title>
+<meta name="description" content="OWlLin 的极简插画作品集，以星空、角色与幻想世界记录创作。" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<script id="publish-config" src="site-config.js"></script>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const localAuthorBuild=root.dataset.authorBuild==="local";
+  const localAuthorHost=location.protocol==="file:"||["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+  root.dataset.author=String(localAuthorBuild&&localAuthorHost);
+  try{
+    const publishedConfig=window.PORTFOLIO_PUBLISH_CONFIG;
+    if(!localAuthorBuild&&publishedConfig&&publishedConfig.storage&&typeof publishedConfig.storage==="object"){
+      const publishedVersion=String(publishedConfig.version||"");
+      const appliedVersion=localStorage.getItem("portfolio-published-version")||"";
+      if(publishedVersion&&publishedVersion!==appliedVersion){
+        const visitorPreferenceKeys=new Set(["portfolio-theme","portfolio-locale","portfolio-music-volume","portfolio-music-current","portfolio-published-version"]);
+        Object.entries(publishedConfig.storage).forEach(([key,value])=>{
+          if(visitorPreferenceKeys.has(key)||typeof value!=="string") return;
+          try{ localStorage.setItem(key,value); }catch(_){}
+        });
+        try{ localStorage.setItem("portfolio-published-version",publishedVersion); }catch(_){}
+      }
+    }
+  }catch(_){}
+  try{
+    const theme=localStorage.getItem("portfolio-theme");
+    const appearance=JSON.parse(localStorage.getItem("portfolio-appearance")||"null");
+    root.dataset.theme=theme==="dark"?"dark":"light";
+    root.dataset.font="sans";
+    root.dataset.uiSize=["small","standard","large"].includes(appearance?.uiSize)?appearance.uiSize:"standard";
+    const tracking=Number(appearance?.tracking);
+    root.style.setProperty("--user-tracking",Number.isFinite(tracking)?`${Math.min(.14,Math.max(0,tracking))}em` : ".045em");
+    root.style.setProperty("--text-scale","1");
+    const typeGroups=JSON.parse(localStorage.getItem("portfolio-type-groups")||"null");
+    const typeScopes=["hero-name","hero-copy","works-heading","works-copy","work-card","commission-heading","commission-cards","about-journal","nav-footer"];
+    const typeFonts={sans:'"Portfolio Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif',serif:'"Portfolio Noto Serif SC","Songti SC",serif',yahei:'"Microsoft YaHei","PingFang SC",sans-serif'};
+    typeScopes.forEach(scope=>{const item=typeGroups?.[scope];const size=Number(item?.size);root.style.setProperty(`--type-${scope}-scale`,String(Number.isFinite(size)?Math.min(1.35,Math.max(.72,size)):1));if(typeFonts[item?.font])root.style.setProperty(`--type-${scope}-font`,typeFonts[item.font]);});
+    const shadowOpacity=Number(appearance?.shadowOpacity);
+    const shadowX=Number(appearance?.shadowX);
+    const shadowY=Number(appearance?.shadowY);
+    const shadowBlur=Number(appearance?.shadowBlur);
+    root.style.setProperty("--text-shadow-opacity",Number.isFinite(shadowOpacity)?String(Math.min(.7,Math.max(0,shadowOpacity))) : "0");
+    root.style.setProperty("--text-shadow-x",`${Number.isFinite(shadowX)?Math.min(8,Math.max(-8,shadowX)):0}px`);
+    root.style.setProperty("--text-shadow-y",`${Number.isFinite(shadowY)?Math.min(8,Math.max(-8,shadowY)):1}px`);
+    root.style.setProperty("--text-shadow-blur",`${Number.isFinite(shadowBlur)?Math.min(18,Math.max(0,shadowBlur)):2}px`);
+    root.dataset.textShadowColor=["auto","ink","light","accent"].includes(appearance?.shadowColor)?appearance.shadowColor:"auto";
+  }catch(_){
+    root.dataset.theme="light";
+    root.dataset.font="sans";
+    root.dataset.uiSize="standard";
+    root.dataset.textShadowColor="auto";
+    root.style.setProperty("--text-scale","1");
+    root.style.setProperty("--text-shadow-opacity","0");
+    root.style.setProperty("--text-shadow-x","0px");
+    root.style.setProperty("--text-shadow-y","1px");
+    root.style.setProperty("--text-shadow-blur","2px");
+  }
+  root.classList.add("js");
+  root.classList.add("is-booting");
+  window.setTimeout(()=>root.classList.remove("is-booting"),2200);
+})();
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+<div class="theme-reveal" aria-hidden="true"></div>
+<a class="skip-link" href="#works">跳到作品</a>
+<main>
+<section class="hero" id="home" aria-labelledby="hero-title" data-hero-image="cosmic">
+  <div class="hero-scene" aria-hidden="true">
+    <img class="hero-base" src="assets/hero-cosmic.jpg" alt="" fetchpriority="high" />
+    <div class="character-layer character-small"><img src="assets/hero-cosmic.jpg" alt="" /></div>
+    <div class="character-layer character-tall"><img src="assets/hero-cosmic.jpg" alt="" /></div>
+    <div class="star-veil star-veil-a"></div><div class="star-veil star-veil-b"></div>
+    <div class="planet-glow planet-glow-core"></div><div class="planet-glow planet-glow-saturn"></div><div class="planet-glow planet-glow-mars"></div><div class="planet-glow planet-glow-cyan"></div><div class="planet-glow planet-glow-moon"></div><div class="planet-glow planet-glow-jupiter"></div>
+    <div class="hero-depth-haze"></div>
+    <div class="hero-aurora"></div><div class="hero-vignette"></div>
+  </div>
+  <header class="hero-header glass">
+    <a class="logo" href="#home" data-scroll aria-label="OWlLin 首页"><span class="logo-visual"><span class="logo-signature" aria-hidden="true"><img src="assets/owl-lin-signature.png" alt="" /></span><span class="logo-text" data-profile="logo">OWlLin</span></span></a>
+    <div class="header-actions">
+      <nav class="desktop-nav" aria-label="主导航"><a href="#works" data-scroll><span data-profile="navWorks">作品集</span></a><a href="#commission" data-scroll><span data-profile="navCommission">约稿</span></a><a href="#about" data-scroll><span data-profile="navAbout">关于</span></a></nav>
+      <div class="language-switch">
+        <button class="header-utility language-trigger" type="button" aria-label="切换语言" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5S14.2 18.2 12 20.5C9.8 18.2 8.7 15.4 8.7 12S9.8 5.8 12 3.5Z"/></svg><span class="utility-label lang-current">中</span><i class="lang-chevron" aria-hidden="true"></i></button>
+        <div class="language-menu glass" id="language-menu" role="menu" aria-label="选择语言">
+          <button type="button" role="menuitemradio" aria-checked="true" data-locale="zh-CN"><span>中文</span><small>ZH</small></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-locale="en"><span>English</span><small>EN</small></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-locale="ja"><span>日本語</span><small>JA</small></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-locale="zh-TW"><span>繁體中文</span><small>TW</small></button>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false"><span class="theme-toggle-track" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7a8.5 8.5 0 1 0 11.5 11.5Z"/></svg></span><span class="sr-only theme-label">浅色</span></button>
+      <button class="menu-toggle glass-control" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">打开菜单</span><i></i><i></i></button>
+    </div>
+    <nav class="mobile-nav glass" id="mobile-nav" aria-label="移动端导航"><a href="#works" data-scroll><span data-profile="navWorks">作品集</span> <span>Works</span></a><a href="#commission" data-scroll><span data-profile="navCommission">约稿</span> <span>Commission</span></a><a href="#about" data-scroll><span data-profile="navAbout">关于</span> <span>About</span></a></nav>
+  </header>
+  <div class="hero-content"><div class="hero-logo" aria-hidden="true"><img id="hero-logo-image" src="assets/owl-lin-signature.png" alt="" /></div><p class="hero-kicker" data-profile="kicker">Illustration / Portfolio</p><h1 id="hero-title" data-profile="name">OWlLin</h1><p class="hero-intro" data-profile="intro">角色插画与视觉叙事 · 用颜色、幻想和一点点星光，记录我想抵达的世界。</p><div class="hero-actions"><a class="hero-cta glass-control" href="#works" data-scroll><span data-profile="heroCta">浏览全部作品</span><i aria-hidden="true">↘</i></a></div></div>
+  <div class="hero-corner hero-corner-left"><p class="meta-label" data-profile="currentlyLabel">CURRENTLY</p><p data-profile="currently">角色插画 · 世界构建 · 视觉设定</p><div class="social-links" aria-label="社交平台"><a href="#contact" data-scroll data-profile="socialX">X</a><span>/</span><a href="#contact" data-scroll data-profile="socialPixiv">PIXIV</a><span>/</span><a href="#contact" data-scroll data-profile="socialBilibili">BILIBILI</a></div></div>
+  <div class="hero-corner hero-corner-right"><div><p class="meta-label" data-profile="featuredWorkLabel">FEATURED WORK</p><p><span id="hero-featured-title" data-profile="featuredTitle">STARGAZERS</span> <span>·</span> <span data-profile="featuredYear">2026</span></p></div><a class="scroll-cue" href="#works" data-scroll aria-label="向下滚动到作品集"><span data-profile="scrollLabel">SCROLL</span><i aria-hidden="true">↓</i></a></div>
+</section>
+<section class="section works-section" id="works" aria-labelledby="works-title">
+  <div class="section-heading reveal"><p class="eyebrow" data-profile="worksEyebrow">Selected works</p><h2 id="works-title" data-profile="worksTitle">作品陈列</h2><p data-profile="worksIntro">横版画面以统一秩序陈列，点开可查看完整作品与创作说明。作品名称、年份与文案可在后续继续替换。</p></div>
+  <div class="filter-shell reveal"><div class="filter-bar" role="group" aria-label="筛选作品分类"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true" data-profile="filterAll">全部</button><button type="button" class="filter" data-filter="illustration" aria-pressed="false" data-profile="filterIllustration">构成插画</button><button type="button" class="filter" data-filter="scene" aria-pressed="false" data-profile="filterScene">场景插画</button></div><span class="work-count" aria-live="polite">05 WORKS</span></div>
+  <div class="gallery-stage reveal" aria-live="polite"><div class="gallery" id="work-grid" role="list"></div></div>
+  <nav class="pagination glass-control" aria-label="作品分页"><button class="page-arrow" type="button" data-page-action="prev" aria-label="上一页">←</button><div class="page-numbers" id="page-numbers"></div><button class="page-arrow" type="button" data-page-action="next" aria-label="下一页">→</button></nav>
+</section>
+<section class="section commission-section" id="commission" aria-labelledby="commission-title">
+  <div class="section-heading compact reveal"><p class="eyebrow" data-profile="commissionEyebrow">Commissions</p><h2 id="commission-title" data-profile="commissionTitle">约稿说明</h2><p data-profile="commissionIntro">档位、价格与工期均为示例，后续可直接替换为你的真实约稿规则。</p></div>
+  <div class="commission-grid">
+    <article class="tier reveal"><span class="tier-symbol" aria-hidden="true" data-profile="tier1Symbol">◌</span><h3 data-profile="tier1Title">头像 / 胸像</h3><p data-profile="tier1Description">适合个人头像、角色头像和轻量委托。包含一次草稿修改与一次成稿微调。</p><div class="tier-meta"><span data-profile="tier1Label">示例价格</span><strong data-profile="tier1Price">¥ 000 起</strong></div></article>
+    <article class="tier reveal"><span class="tier-symbol" aria-hidden="true" data-profile="tier2Symbol">✦</span><h3 data-profile="tier2Title">半身插画</h3><p data-profile="tier2Description">带简单背景与光影设计，适合 OC 展示、社交媒体与纪念性委托。</p><div class="tier-meta"><span data-profile="tier2Label">示例价格</span><strong data-profile="tier2Price">¥ 000 起</strong></div></article>
+    <article class="tier reveal"><span class="tier-symbol" aria-hidden="true" data-profile="tier3Symbol">◇</span><h3 data-profile="tier3Title">完整插画 / 商稿</h3><p data-profile="tier3Description">包含构图、完整背景与商业使用范围确认。具体报价依用途和周期评估。</p><div class="tier-meta"><span data-profile="tier3Label">示例价格</span><strong data-profile="tier3Price">面议</strong></div></article>
+  </div>
+  <div class="contact-panel reveal" id="contact"><div class="contact-copy"><p class="eyebrow" data-profile="contactEyebrow">Commission inquiry</p><h3 data-profile="contactTitle">有一个想画出来的故事？</h3><p data-profile="contactText">发送角色设定、用途、尺寸与期望交付日期，我会在 2–3 个工作日内回复。</p></div><div class="contact-actions"><a class="mail-link" href="mailto:hello@your-email.com">hello@your-email.com</a><button class="copy-button glass-control" type="button" data-email="hello@your-email.com"><span data-profile="copyEmailLabel">复制邮箱</span><i aria-hidden="true">↗</i></button></div></div>
+</section>
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="about-layout">
+    <div class="about-heading reveal"><p class="eyebrow" data-profile="aboutEyebrow">ABOUT THE ARTIST · 03</p><h2 id="about-title" data-profile="aboutHeading">画响亮的东西，
+也留一点安静。</h2></div>
+    <div class="about-copy reveal"><p data-profile="aboutBio1">我是 OWlLin，一名以角色与世界构建为主的插画师。喜欢把街头文化的速度、玩具般的体积和一点点幻想放进画面。视觉可以很有冲击力，但观看体验应当舒服、清楚。</p><p data-profile="aboutBio2">目前接受角色插画、原创设定、封面与商业视觉合作。作者简介、作品名称与联系方式仍可继续替换为你的正式资料。</p><dl class="tool-list"><div><dt>常用工具</dt><dd data-profile="tools">Procreate / Photoshop</dd></div><div><dt>创作方向</dt><dd data-profile="focus">角色 · 世界观 · 视觉设定</dd></div><div><dt>所在地</dt><dd data-profile="location">Shanghai / Remote</dd></div></dl></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><a class="logo" href="#home" data-scroll aria-label="返回首页"><span class="logo-signature logo-signature-footer" aria-hidden="true"><img src="assets/owl-lin-signature.png" alt="" /></span><span class="sr-only" data-profile="logo">OWlLin</span></a><p data-profile="footer">© 2026 OWlLin。本站展示约稿作品；作者保留其依约享有的权利，委托方及第三方既有素材归原权利人。未经相关权利人许可，请勿转载、商用或用于 AI 训练。</p><div><a href="#contact" data-scroll data-profile="footerX">X</a><a href="#contact" data-scroll data-profile="footerPixiv">Pixiv</a><a href="#contact" data-scroll data-profile="footerBilibili">Bilibili</a><a href="#top" data-scroll data-profile="footerTop">TOP ↑</a></div></footer>
+<section class="legal-section" id="legal" aria-labelledby="legal-title">
+  <div class="legal-inner">
+    <header class="legal-head reveal">
+      <p class="eyebrow" data-legal="eyebrow">COMMISSIONED WORK &amp; RIGHTS</p>
+      <h2 id="legal-title" data-legal="title">约稿作品展示与权利声明</h2>
+    </header>
+    <div class="legal-grid">
+      <article class="legal-item reveal">
+        <span class="legal-index" aria-hidden="true">01</span>
+        <h3 data-legal="copyrightTitle">权利归属与展示前提</h3>
+        <p data-legal="copyright">© 2026 OWlLin。本站展示的是 OWlLin 接受委托创作或参与的项目作品。在遵守各项目委托合同、授权文件且不损害第三方既有权利的前提下，除具体约定另有安排外，OWlLin 就其独立创作并依约保留的部分，保留相应著作权及合同未转让或未独占许可的商业使用权利；委托方提供的角色、品牌、商标、既有设定及其他素材，仍归其原权利人。依适用法律不得转让、放弃或排除的著作人身权及其他相关权益不因本说明而受影响。OWlLin 仅展示已获公开展示许可或依法律、合同有权展示的内容，具体权属、用途、地域与期限以各项目约定为准。</p>
+      </article>
+      <article class="legal-item reveal">
+        <span class="legal-index" aria-hidden="true">02</span>
+        <h3 data-legal="useTitle">展示范围与第三方使用</h3>
+        <p data-legal="use">本页公开展示仅用于作品集与项目介绍，不构成对任何第三方复制、转载、再发布、销售、商业使用、改编、移除权利信息、AI 训练、图像生成或数据集制作等行为的授权；未明示授予的权利由各权利人保留，未经相关权利人许可，请勿实施上述使用行为。某项使用是否获准或是否受法律保护，应依据相关合同、授权文件及适用法律（包括法律规定的限制与例外）判断；本声明不对不受法律保护的抽象风格、思想或技法本身主张排他权，但具体作品中具有独创性的表达仍受适用法律保护。</p>
+      </article>
+      <article class="legal-item reveal">
+        <span class="legal-index" aria-hidden="true">03</span>
+        <h3 data-legal="evidenceTitle">记录、署名与联系</h3>
+        <p data-legal="evidence">在适用法律及委托合同允许的范围内，OWlLin 就与展示许可、委托范围、需求确认、修改与交付节点、过程稿、分层文件、导出记录及必要沟通有关的事项保存必要记录，用于核对权属、展示许可或处理疑似侵权。请勿删除、遮挡或篡改作者署名、客户或项目标识（如有）、水印及其他权利信息。如需转载、商业授权，或发现疑似侵权、对权属有异议，请通过约稿邮箱联系；OWlLin 将先核对相关合同、授权与记录，并视需要与客户或原权利人确认后处理；如经核实存在展示许可瑕疵，可先行隐藏或移除相关内容。</p>
+      </article>
+    </div>
+    <p class="legal-note" data-legal="note">本声明为一般性权利与展示说明，不构成法律意见，也不替代具体合同、授权文件或个案法律判断；如本声明与委托合同、授权文件不一致，以相应约定及适用法律为准。OWlLin 不在本页代表任何委托方或其他权利人作出授权、弃权或代为维权决定。</p>
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-shell glass">
+    <header class="lightbox-top"><span class="lightbox-count">01 / 05</span><button class="lightbox-close glass-control" type="button" aria-label="关闭灯箱">关闭 <i>×</i></button></header>
+    <div class="lightbox-body"><button class="lightbox-arrow prev glass-control" type="button" aria-label="上一件作品">←</button><div class="lightbox-image-wrap"><img id="lightbox-image" src="assets/hero-cosmic.jpg" alt="" /></div><button class="lightbox-arrow next glass-control" type="button" aria-label="下一件作品">→</button></div>
+    <footer class="lightbox-info"><div><p class="eyebrow" id="lightbox-category">构成插画 / COMPOSITION</p><h2 id="lightbox-title">STARGAZERS</h2></div><p id="lightbox-description">在群星与山脉之间，两个旅人短暂停下脚步。作品说明可继续替换为正式创作信息。</p><span id="lightbox-year">2026</span></footer>
+  </div>
+</dialog>
+<audio id="background-audio" preload="auto"></audio>
+<div class="toast glass" role="status" aria-live="polite">邮箱已复制</div>
+<script src="assets/music/playlist.js"></script>
+<script src="i18n-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

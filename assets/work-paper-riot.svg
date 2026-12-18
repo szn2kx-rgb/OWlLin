@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title">
+  <title id="title">PAPER RIOT 原创字体实验海报</title>
+  <defs>
+    <filter id="r" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".02 .07" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/></filter>
+  </defs>
+  <rect width="1200" height="760" fill="#ff3b9a"/>
+  <path d="M-80 130 440-20l130 213L55 319Z" fill="#f1efe7" filter="url(#r)"/>
+  <path d="M640-30 1240 79l-75 221-572-120Z" fill="#101214" filter="url(#r)"/>
+  <path d="M-60 564 1240 329v459H-60Z" fill="#dcff00" filter="url(#r)"/>
+  <g font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" fill="#101214">
+    <text x="38" y="292" font-size="174" letter-spacing="-15" transform="rotate(-5 38 292)">PAPER</text>
+    <text x="112" y="580" font-size="239" letter-spacing="-20" transform="rotate(3 112 580)" fill="#f1efe7" stroke="#101214" stroke-width="3">RIOT</text>
+  </g>
+  <path d="M727 181c42-43 104-48 153-10 49 37 61 102 26 148-35 45-100 53-148 17-49-36-67-111-31-155Z" fill="#16ddd2" filter="url(#r)"/>
+  <g font-family="Microsoft YaHei, sans-serif" font-weight="900">
+    <text x="770" y="300" font-size="40" fill="#101214" transform="rotate(-8 770 300)">字</text>
+    <text x="821" y="355" font-size="61" fill="#101214" transform="rotate(6 821 355)">街</text>
+    <text x="884" y="298" font-size="31" fill="#101214" transform="rotate(-14 884 298)">头</text>
+  </g>
+  <g fill="#101214" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3">
+    <text x="55" y="721">TYPE EXPERIMENT / CUT / COPY / PASTE</text>
+    <text x="878" y="128">SAMPLE POSTER 04</text>
+  </g>
+  <g fill="#f1efe7"><rect x="1022" y="432" width="98" height="13" transform="rotate(-13 1022 432)"/><rect x="1010" y="459" width="137" height="8" transform="rotate(-13 1010 459)"/><rect x="989" y="480" width="168" height="8" transform="rotate(-13 989 480)"/></g>
+  <path d="M40 328 359 271l23 24-325 70Z" fill="#16ddd2"/>
+</svg>

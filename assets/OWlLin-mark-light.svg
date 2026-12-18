@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">OWlLin logo, light edition</title>
+  <desc id="desc">An original orbital O and folded W monogram with a small guiding star.</desc>
+  <defs>
+    <radialGradient id="bg" cx="28%" cy="18%" r="94%">
+      <stop offset="0" stop-color="#fffef9"/>
+      <stop offset=".62" stop-color="#f5f2e9"/>
+      <stop offset="1" stop-color="#e7e3d8"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="27" y1="24" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#272830"/>
+      <stop offset="1" stop-color="#101115"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="21" y1="91" x2="107" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a57d35"/>
+      <stop offset=".5" stop-color="#d5ae5a"/>
+      <stop offset="1" stop-color="#f3d98f"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="126" height="126" rx="34"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="1" y="1" width="126" height="126" rx="34" fill="url(#bg)"/>
+    <path d="M25 66c0-22 17-40 39-40 13 0 24 6 31 15" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M103 69c0 20-17 36-39 36-13 0-25-6-32-16" fill="none" stroke="url(#ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M39 53 51 82 64 61 77 82 90 53" fill="none" stroke="url(#ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="64" cy="66" rx="54" ry="23" transform="rotate(-24 64 66)" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+    <circle cx="106" cy="49" r="3.2" fill="#bf8e35"/>
+    <circle cx="22" cy="79" r="1.6" fill="#c39a4b"/>
+    <path d="M100 22v12M94 28h12" stroke="#b68839" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="64" cy="66" r="1.7" fill="#d4ad5e" opacity=".9"/>
+  </g>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="33.5" fill="none" stroke="#17181c" stroke-opacity=".13"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title">
+  <title id="title">墨点回路原创编辑视觉</title>
+  <defs>
+    <filter id="r" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".025 .06" numOctaves="3" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="28"/></filter>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0v46" fill="none" stroke="#101214" stroke-width=".8" opacity=".2"/></pattern>
+  </defs>
+  <rect width="1200" height="760" fill="#f6f4ec"/><rect width="1200" height="760" fill="url(#grid)"/>
+  <path d="M965 74c92 0 176 53 201 139 28 94-34 192-127 222-99 32-198-31-223-128-27-104 42-204 149-233Z" fill="#16ddd2" filter="url(#r)"/>
+  <path d="M841 124c-69 37-109 113-91 191 20 87 110 144 196 122 66-17 114-78 113-146-86 18-161-51-218-167Z" fill="#ff3b9a" filter="url(#r)"/>
+  <path d="M130 134h453v67H130Z" fill="#101214"/><path d="M132 228h322v31H132Z" fill="#dcff00"/>
+  <g font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" fill="#101214">
+    <text x="121" y="437" font-size="138" letter-spacing="-12">SPLAT</text>
+    <text x="263" y="564" font-size="138" letter-spacing="-12" fill="#ff3b9a">CIRCUIT</text>
+  </g>
+  <g fill="none" stroke="#101214" stroke-width="3">
+    <path d="M74 663H524V604h205v59h144"/><path d="M841 663h284"/><path d="M84 702h155l49-39h220l32 39h153l57-39h269"/>
+  </g>
+  <g fill="#101214"><circle cx="74" cy="663" r="10"/><circle cx="524" cy="663" r="10"/><circle cx="873" cy="663" r="10"/><circle cx="1125" cy="663" r="10"/></g>
+  <g fill="#dcff00" stroke="#101214" stroke-width="2"><circle cx="84" cy="702" r="11"/><circle cx="1149" cy="702" r="11"/></g>
+  <path d="M1104 306c31 37 58 62 45 103-13 42-58 57-88 33-33-27-23-74 3-102Z" fill="#dcff00" filter="url(#r)"/>
+  <g font-size="12" font-family="Arial, sans-serif" font-weight="700" letter-spacing="3" fill="#5f625f"><text x="135" y="106">EDITORIAL SYSTEM / NO. 09</text><text x="918" y="702">INK AS INFORMATION</text></g>
+</svg>

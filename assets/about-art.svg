@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 940" role="img" aria-labelledby="title">
+  <title id="title">作者抽象肖像占位图</title>
+  <defs>
+    <filter id="r" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".015 .035" numOctaves="3" seed="22" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16ddd2"/><stop offset="1" stop-color="#e6efe7"/></linearGradient>
+  </defs>
+  <rect width="800" height="940" fill="url(#bg)"/>
+  <path d="M-70 788C51 680 185 690 289 758s223 76 326 1 190-63 255-5v238H-70Z" fill="#101214" filter="url(#r)"/>
+  <circle cx="406" cy="414" r="239" fill="#f1efe7" filter="url(#r)"/>
+  <path d="M203 411c8-156 105-261 241-245 131 15 198 121 157 287-20 79-27 159 22 223-64 35-127 50-195 39-91-15-176-52-244-110 36-50 43-112 19-194Z" fill="#101214" filter="url(#r)"/>
+  <path d="M248 327c42-111 169-162 279-93 55 35 82 99 75 158-67-74-160-99-252-58-40 18-74 46-102 84-5-31-5-62 0-91Z" fill="#dcff00" filter="url(#r)"/>
+  <g fill="#f1efe7"><ellipse cx="342" cy="454" rx="39" ry="24" transform="rotate(5 342 454)"/><ellipse cx="496" cy="450" rx="39" ry="24" transform="rotate(-5 496 450)"/></g>
+  <g fill="#101214"><circle cx="353" cy="458" r="12"/><circle cx="485" cy="454" r="12"/></g>
+  <path d="M356 565c46 28 96 29 144-1-32 53-97 66-144 1Z" fill="#ff3b9a"/>
+  <path d="M192 305c34-114 135-191 252-176 88 11 162 71 190 150-78-58-167-76-260-52-70 18-131 46-182 78Z" fill="#ff3b9a" filter="url(#r)"/>
+  <path d="M267 579c-1 79-34 140-105 177 89 15 154 0 204-44" fill="none" stroke="#101214" stroke-width="25"/>
+  <path d="M514 594c35 83 92 122 172 123-50 43-107 56-170 36" fill="none" stroke="#101214" stroke-width="22"/>
+  <rect x="53" y="54" width="150" height="34" fill="#dcff00"/><rect x="53" y="102" width="92" height="11" fill="#f1efe7"/>
+  <g fill="#101214" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="3"><text x="54" y="865">RIN LIN / ARTIST PROFILE</text><text x="594" y="878">SAMPLE 2026</text></g>
+  <g fill="#f1efe7"><circle cx="704" cy="86" r="19"/><circle cx="742" cy="130" r="7"/><circle cx="680" cy="143" r="5"/></g>
+</svg>
